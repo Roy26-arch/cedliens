@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitation – Première Communion de Cédric Obiang</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: #f5f2ec;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .edit-bar {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 0.6rem 1.2rem;
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      max-width: 620px;
+      width: 100%;
+      letter-spacing: 0.05em;
+    }
+
+    .card {
+      background: #fffef9;
+      max-width: 620px;
+      width: 100%;
+      border: 1px solid #d6cfc2;
+      border-radius: 4px;
+      padding: 3.5rem 3rem;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 2px 24px rgba(0,0,0,0.06);
+    }
+
+    .card::before, .card::after {
+      content: '';
+      position: absolute;
+      top: 12px; bottom: 12px; left: 12px; right: 12px;
+      border: 0.5px solid #cfc8bb;
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .card::after {
+      top: 16px; bottom: 16px; left: 16px; right: 16px;
+      border-color: #e8e3d8;
+    }
+
+    .ornement {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 2rem;
+    }
+    .ornement-line { flex: 1; max-width: 70px; height: 0.5px; background: #bfb8a8; }
+    .ornement-cross { font-size: 22px; color: #8a7f6e; line-height: 1; }
+    .ornement-dot { width: 5px; height: 5px; background: #bfb8a8; border-radius: 50%; }
+
+    .label-top {
+      font-family: 'Lato', sans-serif;
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #9a9080;
+      margin-bottom: 0.4rem;
+    }
+
+    .event-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: #6b6053;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+
+    .nom-wrapper { margin: 0.8rem 0 1.4rem; }
+    input.nom-input {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-style: italic;
+      font-weight: 500;
+      color: #3a3228;
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed transparent;
+      text-align: center;
+      width: 100%;
+      transition: border-color 0.2s;
+    }
+    input.nom-input:hover { border-bottom-color: #d6cfc2; }
+    input.nom-input:focus { outline: none; border-bottom-color: #9a9080; }
+
+    .sep { width: 50px; height: 0.5px; background: #cfc8bb; margin: 1.4rem auto; }
+
+    .intro-text {
+      font-family: 'Lato', sans-serif;
+      font-size: 13px;
+      font-weight: 300;
+      color: #7a7060;
+      line-height: 1.8;
+      margin-bottom: 1.8rem;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 0 auto 1.5rem;
+      max-width: 440px;
+    }
+    .detail-full { grid-column: span 2; }
+
+    .detail-box {
+      background: #f5f2ec;
+      border: 0.5px solid #d6cfc2;
+      border-radius: 4px;
+      padding: 0.9rem 0.8rem;
+      text-align: center;
+    }
+    .detail-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #a09688;
+      margin-bottom: 6px;
+    }
+    input.detail-input {
+      font-family: 'Lato', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: #3a3228;
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed transparent;
+      text-align: center;
+      width: 100%;
+      transition: border-color 0.2s;
+    }
+    input.detail-input:hover { border-bottom-color: #cfc8bb; }
+    input.detail-input:focus { outline: none; border-bottom-color: #9a9080; }
+    input.detail-input::placeholder { color: #bbb; font-style: italic; }
+
+    .bottom-ornement {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 2rem;
+    }
+    .bottom-ornement-line { flex: 1; max-width: 50px; height: 0.5px; background: #cfc8bb; }
+    .bottom-ornement-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: #9a9080;
+      font-style: italic;
+    }
+
+    .actions {
+      max-width: 620px;
+      width: 100%;
+      display: flex;
+      gap: 10px;
+      margin-top: 1.2rem;
+      justify-content: center;
+    }
+    .btn {
+      font-family: 'Lato', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      padding: 9px 22px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: #3a3228; color: #f5f2ec; border: 1px solid #3a3228; }
+    .btn-primary:hover { background: #5a5048; border-color: #5a5048; }
+
+    @media (max-width: 480px) {
+      .card { padding: 2.5rem 1.4rem; }
+      input.nom-input { font-size: 28px; }
+      .details-grid { grid-template-columns: 1fr; }
+      .detail-full { grid-column: span 1; }
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .edit-bar, .actions { display: none; }
+      .card { box-shadow: none; border: 1px solid #d6cfc2; max-width: 100%; }
+      input { border-bottom-color: transparent !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="edit-bar">
+    ✏️ Appuyez sur un champ pour le modifier directement
+  </div>
+
+  <div class="card">
+
+    <div class="ornement">
+      <div class="ornement-dot"></div>
+      <div class="ornement-line"></div>
+      <div class="ornement-cross">✝</div>
+      <div class="ornement-line"></div>
+      <div class="ornement-dot"></div>
+    </div>
+
+    <p class="label-top">Première Communion</p>
+    <p class="event-title">— Célébration du Sacrement —</p>
+
+    <div class="nom-wrapper">
+      <input class="nom-input" type="text" value="Cédric Obiang" />
+    </div>
+
+    <div class="sep"></div>
+
+    <p class="intro-text">
+      Nous avons la joie de vous convier à partager<br>ce moment de grâce et de foi avec nous.
+    </p>
+
+    <div class="details-grid">
+      <div class="detail-box">
+        <div class="detail-label">Date</div>
+        <input class="detail-input" type="text" value="Samedi 04 avril 2025" />
+      </div>
+      <div class="detail-box">
+        <div class="detail-label">Heure</div>
+        <input class="detail-input" type="text" value="10h00" />
+      </div>
+      <div class="detail-box detail-full">
+        <div class="detail-label">Lieu de la cérémonie</div>
+        <input class="detail-input" type="text" placeholder="Nom de l'église — Ville" />
+      </div>
+    </div>
+
+    <div class="bottom-ornement">
+      <div class="bottom-ornement-line"></div>
+      <div class="bottom-ornement-text">Avec joie et gratitude</div>
+      <div class="bottom-ornement-line"></div>
+    </div>
+
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" onclick="window.print()">🖨 Imprimer / Enregistrer en PDF</button>
+  </div>
+
+</body>
+</html>
